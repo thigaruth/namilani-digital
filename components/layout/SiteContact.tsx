@@ -49,7 +49,7 @@ export function SiteContact({
           <>
             <span
               className={cn(
-                "inline-flex size-9 shrink-0 items-center justify-center",
+                "inline-flex size-9 shrink-0 items-center justify-center rounded-control",
                 isMobile ? "bg-paper/10 text-paper" : "bg-ink/5 text-forest",
               )}
             >
@@ -58,8 +58,8 @@ export function SiteContact({
             <span className="min-w-0">
               <span
                 className={cn(
-                  "block text-[0.5625rem] font-semibold uppercase tracking-[0.18em]",
-                  isMobile ? "text-paper/40" : "text-muted",
+                  "block text-label font-semibold uppercase",
+                  isMobile ? "text-paper/75" : "text-foreground-muted",
                 )}
               >
                 {item.label}
@@ -77,7 +77,7 @@ export function SiteContact({
         );
 
         const shell = cn(
-          "flex items-center gap-3 border p-3 transition-colors",
+          "flex items-center gap-3 rounded-card border p-3 transition-colors",
           isMobile
             ? "border-paper/12 hover:border-paper/30"
             : "border-ink/10 bg-paper-deep/30 hover:border-teal/40",

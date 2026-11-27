@@ -82,12 +82,12 @@ export default async function ProjectPage({
       <section className="bg-paper pb-20 pt-10 md:pb-28">
         <Container>
           <AnimatedSection>
-            <div className="-mt-16 border border-ink/12 bg-paper p-2 sm:-mt-20">
+            <div className="-mt-16 rounded-panel border border-ink/12 bg-paper p-2 shadow-card sm:-mt-20">
               <ProjectVisual project={project} large />
             </div>
           </AnimatedSection>
 
-          <div className="mt-8 flex items-start gap-3 border-l-2 border-orange/60 bg-paper-deep/40 p-4 text-xs leading-relaxed text-forest/70">
+          <div className="mt-8 flex items-start gap-3 rounded-control border-l-2 border-orange/60 bg-paper-deep/50 p-4 text-body-sm text-forest/85">
             <Info className="mt-0.5 size-4 shrink-0 text-orange-ink" aria-hidden="true" />
             <p>
               This is a preview project profile. Verified project details, screenshots, client
@@ -99,9 +99,9 @@ export default async function ProjectPage({
           <div className="mt-12 grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
             <AnimatedSection>
               <Eyebrow>Project overview</Eyebrow>
-              <h2 className="mt-4 font-display text-3xl font-semibold tracking-[-0.01em] text-forest">
-                The details
-              </h2>
+                <h2 className="mt-4 font-display text-h2 font-semibold text-forest">
+                  The details
+                </h2>
               <dl className="mt-7 space-y-0">
                 {[
                   { label: "Project", value: project.name },
@@ -111,14 +111,14 @@ export default async function ProjectPage({
                   { label: "Status", value: "Preview — details pending verification" },
                 ].map((item) => (
                   <div key={item.label} className="border-b border-ink/10 py-4">
-                    <dt className="text-[0.5625rem] font-semibold uppercase tracking-[0.18em] text-muted">
+                    <dt className="text-label font-semibold uppercase tracking-[0.12em] text-foreground-muted">
                       {item.label}
                     </dt>
                     <dd className="mt-1.5 text-sm font-medium text-forest">{item.value}</dd>
                   </div>
                 ))}
                 <div className="py-4">
-                  <dt className="text-[0.5625rem] font-semibold uppercase tracking-[0.18em] text-muted">
+                  <dt className="text-label font-semibold uppercase tracking-[0.12em] text-foreground-muted">
                     Live project
                   </dt>
                   <dd className="mt-1.5 text-sm font-medium text-forest">
@@ -147,7 +147,7 @@ export default async function ProjectPage({
 
             <div>
               <AnimatedSection>
-                <p className="text-base leading-relaxed text-muted">
+                <p className="text-lead text-foreground-muted">
                   This page is structured to hold a complete, verified case study. Once the project
                   details are confirmed, each section below will describe the actual challenge,
                   approach, solution, and outcome.
@@ -158,14 +158,14 @@ export default async function ProjectPage({
                 {caseSections.map((section) => (
                   <AnimatedSection key={section.key}>
                     <div className="grid gap-4 border-b border-ink/12 py-7 sm:grid-cols-[3rem_1fr]">
-                      <span className="font-display text-sm text-muted/70">
+                      <span className="font-display text-label text-foreground-muted/85">
                         {section.number}
                       </span>
                       <div>
-                        <h3 className="font-display text-xl font-semibold tracking-[-0.01em] text-forest">
+                        <h3 className="font-display text-h3 font-semibold text-forest">
                           {section.label}
                         </h3>
-                        <p className="mt-2 text-sm leading-relaxed text-muted">
+                        <p className="mt-2 text-body-sm leading-relaxed text-foreground-muted">
                           {project[section.key]}
                         </p>
                       </div>
@@ -178,7 +178,7 @@ export default async function ProjectPage({
         </Container>
       </section>
 
-      <section className="bg-paper-deep/50 py-16 md:py-20">
+      <section className="section-pad-tight bg-paper-deep/50">
         <Container>
           <AnimatedSection>
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -190,7 +190,7 @@ export default async function ProjectPage({
               </div>
               <Link
                 href="/portfolio"
-                className="inline-flex items-center gap-2 text-[0.625rem] font-semibold uppercase tracking-[0.16em] text-forest/60 transition-colors hover:text-forest"
+                className="inline-flex items-center gap-2 text-label font-semibold uppercase tracking-[0.12em] text-forest/75 transition-colors duration-200 hover:text-forest"
               >
                 View all projects <ArrowUpRight className="size-3.5" aria-hidden="true" />
               </Link>

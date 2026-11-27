@@ -16,20 +16,20 @@ type Variant =
 type Size = "sm" | "md" | "lg";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-coral text-ink hover:bg-coral-strong",
-  teal: "bg-teal text-paper hover:bg-teal-strong",
-  orange: "bg-orange text-paper hover:bg-orange-strong",
-  navy: "bg-forest text-paper hover:bg-forest-deep",
-  outline: "border border-ink/30 text-ink hover:border-ink hover:bg-ink hover:text-paper",
-  "outline-light": "border border-paper/40 text-paper hover:border-paper hover:bg-paper hover:text-forest",
+  primary: "bg-primary text-on-primary shadow-soft hover:bg-primary-strong hover:shadow-lift",
+  teal: "bg-accent text-on-accent shadow-soft hover:bg-accent-strong hover:shadow-lift",
+  orange: "bg-orange text-paper shadow-soft hover:bg-orange-strong hover:shadow-lift",
+  navy: "bg-forest text-paper shadow-soft hover:bg-forest-deep hover:shadow-lift",
+  outline: "border border-ink/25 text-ink hover:border-ink hover:bg-ink hover:text-paper",
+  "outline-light": "border border-paper/50 text-paper hover:border-paper hover:bg-paper hover:text-forest",
   white: "bg-paper text-forest hover:bg-sand",
   ghost: "text-ink hover:bg-ink/5",
 };
 
 const sizes: Record<Size, string> = {
-  sm: "min-h-10 px-4 text-[0.625rem]",
-  md: "min-h-11 px-5 text-[0.6875rem]",
-  lg: "min-h-13 px-7 text-xs",
+  sm: "min-h-11 px-4 text-label",
+  md: "min-h-12 px-5 text-label",
+  lg: "min-h-14 px-7 text-label",
 };
 
 interface BaseProps {
@@ -62,10 +62,10 @@ function content(children: ReactNode, arrow: boolean, arrowClassName?: string) {
         <ArrowUpRight
           aria-hidden="true"
           className={cn(
-            "size-3.5 shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5",
+            "size-4 shrink-0 transition-transform duration-200 ease-out-soft group-hover:-translate-y-0.5 group-hover:translate-x-0.5",
             arrowClassName,
           )}
-          strokeWidth={2}
+          strokeWidth={1.75}
         />
       ) : null}
     </>
@@ -83,7 +83,7 @@ export function Button(props: ButtonProps | LinkProps) {
   } = props;
 
   const classes = cn(
-    "group inline-flex items-center justify-center gap-2 rounded-[2px] font-semibold uppercase tracking-[0.16em] transition-colors duration-200 disabled:pointer-events-none disabled:opacity-60",
+    "group inline-flex min-w-fit items-center justify-center gap-2 whitespace-nowrap rounded-control font-semibold uppercase tracking-[0.12em] transition-[color,background-color,border-color,box-shadow] duration-200 ease-out-soft disabled:pointer-events-none disabled:opacity-60",
     variants[variant],
     sizes[size],
     className,

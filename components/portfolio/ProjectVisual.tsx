@@ -45,7 +45,7 @@ export function ProjectVisual({
             gradients[project.accent],
           )}
         >
-          <span className="text-[0.625rem] font-semibold uppercase tracking-[0.18em] text-paper/70">
+          <span className="text-label font-semibold uppercase tracking-[0.12em] text-paper/90">
             {project.category}
           </span>
           <div>

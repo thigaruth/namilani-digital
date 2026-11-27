@@ -133,8 +133,8 @@ export async function POST(request: Request) {
     .map(
       ([label, value]) => `
         <tr>
-          <td style="padding:10px 16px;border-bottom:1px solid #E7ECF2;font-size:12px;color:#64748B;text-transform:uppercase;letter-spacing:0.08em;white-space:nowrap;vertical-align:top;">${escapeHtml(label)}</td>
-          <td style="padding:10px 16px;border-bottom:1px solid #E7ECF2;font-size:14px;color:#17243A;white-space:pre-wrap;">${escapeHtml(value)}</td>
+          <td style="padding:10px 16px;border-bottom:1px solid #E8DECF;font-size:12px;color:#6B6459;text-transform:uppercase;letter-spacing:0.12em;white-space:nowrap;vertical-align:top;">${escapeHtml(label)}</td>
+          <td style="padding:10px 16px;border-bottom:1px solid #E8DECF;font-size:14px;color:#072825;white-space:pre-wrap;">${escapeHtml(value)}</td>
         </tr>`,
     )
     .join("");
@@ -151,15 +151,15 @@ export async function POST(request: Request) {
       subject: cleanHeader(`New enquiry: ${data.service} — ${data.fullName}`),
       text,
       html: `
-        <div style="background:#F8FAFC;padding:32px 16px;font-family:Arial,Helvetica,sans-serif;">
-          <div style="max-width:640px;margin:0 auto;background:#FFFFFF;border-radius:20px;overflow:hidden;border:1px solid #E7ECF2;">
-            <div style="background:#17243A;padding:28px 24px;">
-              <p style="margin:0;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#F97E91;font-weight:bold;">Namilani Digital</p>
-              <h1 style="margin:8px 0 0;font-size:24px;line-height:1.2;color:#FFFFFF;">New project enquiry</h1>
-              <p style="margin:8px 0 0;font-size:13px;color:rgba(255,255,255,0.55);">Build. Grow. Connect.</p>
+        <div style="background:#F7F2E9;padding:32px 16px;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
+          <div style="max-width:640px;margin:0 auto;background:#FFFFFF;border-radius:10px;overflow:hidden;border:1px solid #E8DECF;">
+            <div style="background:#072825;padding:28px 24px;">
+              <p style="margin:0;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#E9665C;font-weight:700;">Namilani Digital</p>
+              <h1 style="margin:8px 0 0;font-size:24px;line-height:1.2;color:#F7F2E9;">New project enquiry</h1>
+              <p style="margin:8px 0 0;font-size:14px;color:rgba(247,242,233,0.75);">Build. Grow. Connect.</p>
             </div>
-            <table style="width:100%;border-collapse:collapse;">${htmlRows}</table>
-            <div style="padding:18px 24px;background:#F8FAFC;font-size:11px;color:#64748B;">
+            <table style="width:100%;border-collapse:collapse;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">${htmlRows}</table>
+            <div style="padding:18px 24px;background:#F7F2E9;font-size:12px;color:#6B6459;">
               Reply directly to this email to reach ${escapeHtml(data.fullName)}.
             </div>
           </div>

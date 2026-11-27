@@ -35,13 +35,13 @@ export function Hero() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-              className="inline-flex items-center gap-3 text-[0.625rem] font-semibold uppercase tracking-[0.24em] text-paper/50"
+              className="inline-flex items-center gap-3 text-label font-semibold uppercase tracking-[0.14em] text-paper/80"
             >
               <span className="h-px w-7 bg-coral" aria-hidden="true" />
               Digital growth partner · Kenya
             </m.div>
 
-            <h1 className="mt-7 font-display text-[clamp(2.6rem,6vw,5.1rem)] font-semibold leading-[0.98] tracking-[-0.02em]">
+            <h1 className="mt-7 font-display text-h1 font-semibold">
               <TextReveal text="Your Business" className="block" delay={0.06} />
               <TextReveal
                 text="Deserves More"
@@ -59,13 +59,13 @@ export function Hero() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-7 max-w-xl space-y-3 text-sm leading-relaxed text-paper/65 sm:text-base"
+              className="mt-7 max-w-xl space-y-3 text-lead text-paper/85"
             >
               <p>
                 We build digital experiences that help businesses stand out, connect with their
                 audiences, and grow with confidence.
               </p>
-              <p className="text-paper/45">
+              <p className="text-paper/75">
                 From professional websites to strategic digital marketing, Namilani Digital helps
                 turn your business goals into digital opportunities.
               </p>
@@ -93,7 +93,7 @@ export function Hero() {
             className="hidden lg:block"
           >
             <div className="ml-auto max-w-xs border-l border-paper/20 pl-6">
-              <p className="text-[0.625rem] font-semibold uppercase tracking-[0.24em] text-paper/40">
+              <p className="text-label font-semibold uppercase tracking-[0.12em] text-paper/75">
                 Working across
               </p>
               <ul className="mt-5">
@@ -102,14 +102,14 @@ export function Hero() {
                     key={item}
                     className="flex items-baseline justify-between gap-4 border-b border-paper/12 py-2.5"
                   >
-                    <span className="text-[0.5625rem] font-medium tracking-[0.18em] text-paper/35">
+                    <span className="text-label font-medium tracking-[0.12em] text-paper/70">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <span className="text-right text-sm text-paper/75">{item}</span>
                   </li>
                 ))}
               </ul>
-              <div className="mt-6 flex items-center gap-3 text-[0.625rem] font-semibold uppercase tracking-[0.18em] text-paper/40">
+              <div className="mt-6 flex items-center gap-3 text-label font-semibold uppercase tracking-[0.12em] text-paper/70">
                 <span className="h-px flex-1 bg-paper/20" aria-hidden="true" />
                 Nairobi · Kenya
               </div>

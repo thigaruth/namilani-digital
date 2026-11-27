@@ -141,7 +141,7 @@ export default function RootLayout({
         <MotionProvider>
           <SkipLink />
           <Navbar />
-          <main id="main-content">{children}</main>
+          <main id="main-content" tabIndex={-1} className="focus:outline-none focus:shadow-none">{children}</main>
           <Footer />
           <WhatsAppButton />
           <ScrollToTop />

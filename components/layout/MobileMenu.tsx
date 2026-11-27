@@ -16,7 +16,7 @@ export function MobileMenu({
   pathname,
 }: {
   open: boolean;
-  onClose: () => void;
+  onClose: (restoreFocus?: boolean) => void;
   pathname: string;
 }) {
   const panelRef = useRef<HTMLDivElement>(null);
@@ -75,7 +75,7 @@ export function MobileMenu({
             type="button"
             className="absolute inset-0 bg-forest-deep/70"
             aria-label="Close menu"
-            onClick={onClose}
+            onClick={() => onClose(true)}
             tabIndex={-1}
           />
           <m.div
@@ -94,7 +94,7 @@ export function MobileMenu({
             <div className="relative flex items-center justify-between border-b border-paper/12 px-5 py-4">
               <Link
                 href="/"
-                onClick={onClose}
+                onClick={() => onClose(false)}
                 aria-label="Namilani Digital home"
                 className="bg-paper p-1.5"
               >
@@ -102,8 +102,8 @@ export function MobileMenu({
               </Link>
               <button
                 type="button"
-                onClick={onClose}
-                className="inline-flex size-11 items-center justify-center border border-paper/20 text-paper/80 transition hover:border-paper/50 hover:text-paper"
+                onClick={() => onClose(true)}
+                className="inline-flex size-11 items-center justify-center rounded-control border border-paper/20 text-paper/80 transition hover:border-paper/50 hover:text-paper"
                 aria-label="Close menu"
               >
                 <X className="size-5" aria-hidden="true" />
@@ -122,7 +122,7 @@ export function MobileMenu({
                       <div className="flex items-center justify-between">
                         <Link
                           href={item.href}
-                          onClick={onClose}
+                          onClick={() => onClose(false)}
                           aria-current={active ? "page" : undefined}
                           className={cn(
                             "flex flex-1 items-center border-b border-paper/10 py-3 font-display text-3xl font-semibold tracking-[-0.015em] transition-colors",
@@ -142,12 +142,12 @@ export function MobileMenu({
                             <li key={child.href}>
                               <Link
                                 href={child.href}
-                                onClick={onClose}
+                                onClick={() => onClose(false)}
                                 className={cn(
                                   "flex items-center py-2 text-sm transition-colors",
                                   pathname === child.href
                                     ? "text-coral"
-                                    : "text-paper/45 hover:text-paper/85",
+                                    : "text-paper/80 hover:text-paper",
                                 )}
                               >
                                 {child.label}
@@ -162,20 +162,20 @@ export function MobileMenu({
               </ul>
 
               <div className="mt-7">
-                <Button href="/contact" variant="primary" size="lg" className="w-full" onClick={onClose} arrow>
+                <Button href="/contact" variant="primary" size="lg" className="w-full" onClick={() => onClose(false)} arrow>
                   Get a Quote
                 </Button>
               </div>
 
               <div className="mt-8 border-t border-paper/12 pt-6">
-                <p className="mb-3 text-[0.625rem] font-semibold uppercase tracking-[0.22em] text-paper/40">
+                <p className="mb-3 text-label font-semibold uppercase tracking-[0.12em] text-paper/75">
                   Talk to us
                 </p>
-                <SiteContact variant="mobile" onNavigate={onClose} />
+                <SiteContact variant="mobile" onNavigate={() => onClose(false)} />
               </div>
             </nav>
 
-            <div className="relative border-t border-paper/12 px-5 py-5 text-xs text-paper/40">
+            <div className="relative border-t border-paper/12 px-5 py-5 text-label text-paper/75">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                 <a href={mailtoHref} className="inline-flex items-center gap-1.5 hover:text-paper">
                   <Mail className="size-3.5" aria-hidden="true" /> Email
@@ -191,7 +191,7 @@ export function MobileMenu({
                 >
                   <MessageCircle className="size-3.5" aria-hidden="true" /> WhatsApp
                 </a>
-                <Link href="/portfolio" onClick={onClose} className="inline-flex items-center gap-1 hover:text-paper">
+                <Link href="/portfolio" onClick={() => onClose(false)} className="inline-flex items-center gap-1 hover:text-paper">
                   Our Work <ArrowUpRight className="size-3" aria-hidden="true" />
                 </Link>
               </div>

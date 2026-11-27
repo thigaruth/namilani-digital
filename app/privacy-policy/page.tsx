@@ -22,10 +22,10 @@ export default function PrivacyPolicyPage() {
         image="/hero/about-hero.jpg"
       />
 
-      <section className="bg-paper py-16 md:py-24">
+      <section className="section-pad-tight bg-paper">
         <Container>
           <div className="mx-auto max-w-3xl">
-            <p className="mb-10 text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+            <p className="mb-10 text-label font-semibold uppercase tracking-[0.12em] text-foreground-muted">
               Last updated: 3 November 2026
             </p>
 

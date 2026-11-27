@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, m } from "motion/react";
-import { ChevronDown, Menu } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
 import { Button } from "@/components/ui/Button";
 import { MobileMenu } from "@/components/layout/MobileMenu";
@@ -17,8 +17,15 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const servicesButtonRef = useRef<HTMLButtonElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
-  const closeMobile = useCallback(() => setMobileOpen(false), []);
+  const closeMobile = useCallback((restoreFocus = true) => {
+    setMobileOpen(false);
+    if (restoreFocus) {
+      window.requestAnimationFrame(() => menuButtonRef.current?.focus());
+    }
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -34,7 +41,10 @@ export function Navbar() {
       }
     };
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setServicesOpen(false);
+      if (event.key === "Escape" && servicesOpen) {
+        setServicesOpen(false);
+        servicesButtonRef.current?.focus();
+      }
     };
     document.addEventListener("mousedown", onPointerDown);
     document.addEventListener("keydown", onKeyDown);
@@ -42,7 +52,7 @@ export function Navbar() {
       document.removeEventListener("mousedown", onPointerDown);
       document.removeEventListener("keydown", onKeyDown);
     };
-  }, []);
+  }, [servicesOpen]);
 
   const solid = scrolled || mobileOpen;
 
@@ -50,14 +60,14 @@ export function Navbar() {
     <>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-colors duration-300",
+          "fixed inset-x-0 top-0 z-50 border-b transition-[color,background-color,border-color,box-shadow] duration-200 ease-out-soft",
           solid
-            ? "border-b border-ink/10 bg-paper/95 text-forest backdrop-blur-md"
-            : "border-b border-transparent bg-transparent text-paper",
+            ? "border-clay/50 bg-paper/95 text-forest shadow-soft backdrop-blur-md"
+            : "border-transparent bg-transparent text-paper",
         )}
       >
-        <div className="mx-auto flex h-20 w-full max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:px-10">
-          <Link href="/" aria-label="Namilani Digital home" className="shrink-0">
+        <div className="mx-auto flex h-20 w-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 xl:px-10">
+          <Link href="/" aria-label="Namilani Digital home" className="shrink-0 rounded-control">
             <Logo priority size="md" />
           </Link>
 
@@ -75,6 +85,11 @@ export function Navbar() {
                     className="relative"
                     onMouseEnter={() => setServicesOpen(true)}
                     onMouseLeave={() => setServicesOpen(false)}
+                    onBlur={(event) => {
+                      if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+                        setServicesOpen(false);
+                      }
+                    }}
                   >
                     <div className="flex items-center">
                       <Link
@@ -100,18 +115,33 @@ export function Navbar() {
                         ) : null}
                       </Link>
                       <button
+                        ref={servicesButtonRef}
                         type="button"
+                        aria-haspopup="true"
                         aria-expanded={servicesOpen}
                         aria-controls="services-dropdown"
                         aria-label={servicesOpen ? "Close services menu" : "Open services menu"}
                         onClick={() => setServicesOpen((value) => !value)}
+                        onKeyDown={(event) => {
+                          if (event.key === "ArrowDown") {
+                            event.preventDefault();
+                            setServicesOpen(true);
+                            window.requestAnimationFrame(() => {
+                              dropdownRef.current?.querySelector<HTMLElement>("a")?.focus();
+                            });
+                          }
+                          if (event.key === "Escape" && servicesOpen) {
+                            setServicesOpen(false);
+                            servicesButtonRef.current?.focus();
+                          }
+                        }}
                         className={cn(
-                          "ml-1 inline-flex size-5 items-center justify-center transition-colors",
+                          "ml-1 inline-flex size-6 items-center justify-center rounded-control transition-colors duration-200",
                           solid ? "hover:text-coral-ink" : "hover:text-coral",
                         )}
                       >
                         <ChevronDown
-                          className={cn("size-3.5 transition-transform duration-300", servicesOpen && "rotate-180")}
+                          className={cn("size-4 transition-transform duration-200 ease-out-soft", servicesOpen && "rotate-180")}
                           aria-hidden="true"
                         />
                       </button>
@@ -127,7 +157,7 @@ export function Navbar() {
                           transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
                           className="absolute left-1/2 top-full w-[21rem] -translate-x-1/2 pt-5"
                         >
-                          <div className="overflow-hidden border border-ink/10 bg-paper text-forest shadow-soft">
+                          <div className="overflow-hidden rounded-card border border-clay/60 bg-paper text-forest shadow-card-hover">
                             <ul>
                               {children.map((child) => (
                                 <li key={child.href} className="border-b border-ink/8 last:border-b-0">
@@ -135,14 +165,15 @@ export function Navbar() {
                                     href={child.href}
                                     onClick={() => setServicesOpen(false)}
                                     className={cn(
-                                      "group flex items-center justify-between gap-3 px-4 py-3 text-sm transition-colors hover:bg-sand/60",
-                                      pathname === child.href ? "text-coral-ink" : "text-forest/75",
+                                      "group flex min-h-12 items-center justify-between gap-3 px-4 text-sm transition-colors duration-200 hover:bg-sand/60",
+                                      pathname === child.href ? "text-coral-ink" : "text-forest/85",
                                     )}
                                   >
                                     <span>{child.label}</span>
-                                    <span className="text-forest/30 transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-coral-ink">
-                                      →
-                                    </span>
+                                    <ArrowUpRight
+                                      className="size-4 shrink-0 text-forest/40 transition-transform duration-200 ease-out-soft group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-coral-ink"
+                                      aria-hidden="true"
+                                    />
                                   </Link>
                                 </li>
                               ))}
@@ -150,10 +181,10 @@ export function Navbar() {
                             <Link
                               href="/services"
                               onClick={() => setServicesOpen(false)}
-                              className="flex items-center justify-between bg-forest px-4 py-3 text-sm font-medium text-paper transition-colors hover:bg-forest-deep"
+                              className="flex min-h-12 items-center justify-between bg-forest px-4 text-sm font-medium text-paper transition-colors duration-200 hover:bg-forest-deep"
                             >
                               View all services
-                              <span aria-hidden="true">↗</span>
+                              <ArrowUpRight className="size-4" aria-hidden="true" />
                             </Link>
                           </div>
                         </m.div>
@@ -196,13 +227,14 @@ export function Navbar() {
               Get a Quote
             </Button>
             <button
+              ref={menuButtonRef}
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open menu"
               aria-expanded={mobileOpen}
               aria-controls="mobile-menu"
               className={cn(
-                "inline-flex size-11 items-center justify-center border transition-colors lg:hidden",
+                "inline-flex size-11 items-center justify-center rounded-control border transition-colors duration-200 lg:hidden",
                 solid
                   ? "border-ink/15 text-forest hover:bg-ink/5"
                   : "border-paper/25 text-paper hover:bg-paper/10",

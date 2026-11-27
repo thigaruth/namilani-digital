@@ -32,15 +32,15 @@ const pillars = [
 
 export function Intro() {
   return (
-    <section className="relative overflow-hidden bg-paper py-20 md:py-28">
+    <section className="section-pad relative overflow-hidden bg-paper">
       <Container>
         <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
           <AnimatedSection>
             <Eyebrow>Who we are</Eyebrow>
-            <h2 className="mt-5 font-display text-[clamp(2rem,4vw,3.2rem)] font-semibold leading-[1.06] tracking-[-0.015em] text-forest">
+            <h2 className="mt-5 font-display text-h2 font-semibold text-forest">
               We make digital work for <span className="italic text-coral-ink">your</span> business.
             </h2>
-            <div className="relative mt-7 aspect-[5/2] overflow-hidden border border-ink/12 bg-paper-deep">
+            <div className="relative mt-7 aspect-[5/2] overflow-hidden rounded-card border border-ink/12 bg-paper-deep shadow-card">
               <Image
                 src="/hero/about-hero.jpg"
                 alt=""
@@ -53,10 +53,10 @@ export function Intro() {
                 aria-hidden="true"
               />
               <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 p-4">
-                <span className="text-[0.5625rem] font-semibold uppercase tracking-[0.2em] text-paper/75">
+                <span className="text-label font-semibold uppercase tracking-[0.1em] text-paper/90">
                   Namilani Digital
                 </span>
-                <span className="text-[0.5625rem] font-semibold uppercase tracking-[0.2em] text-paper/60">
+                <span className="text-label font-semibold uppercase tracking-[0.1em] text-paper/80">
                   Build. Grow. Connect.
                 </span>
               </div>
@@ -69,11 +69,11 @@ export function Intro() {
           </AnimatedSection>
 
           <AnimatedSection delay={0.08}>
-            <p className="max-w-xl font-display text-2xl font-medium italic leading-snug tracking-[-0.01em] text-forest sm:text-[1.75rem]">
+            <p className="max-w-xl font-display text-h3 font-medium italic text-forest">
               Having a digital presence is just the beginning.
             </p>
 
-            <div className="mt-6 space-y-4 text-base leading-relaxed text-muted sm:text-[1.0625rem]">
+            <div className="mt-6 space-y-4 text-lead text-foreground-muted">
               <p>
                 Your website needs to communicate your value, your brand needs to stand out, and
                 your marketing needs to reach the right people.
@@ -100,14 +100,14 @@ export function Intro() {
                   >
                     <div className="flex items-center justify-between gap-2">
                       <Icon className={`size-4 ${styles.text}`} strokeWidth={1.8} aria-hidden="true" />
-                      <span className="text-[0.5625rem] font-medium tracking-[0.18em] text-muted/60">
+                      <span className="text-label font-medium tracking-[0.12em] text-foreground-muted/80">
                         {String(index + 1).padStart(2, "0")}
                       </span>
                     </div>
                     <p className="mt-3 font-display text-lg font-semibold tracking-[-0.01em] text-forest">
                       {pillar.title}
                     </p>
-                    <p className="mt-1.5 text-xs leading-relaxed text-muted">
+                    <p className="mt-1.5 text-body-sm text-foreground-muted">
                       {pillar.description}
                     </p>
                   </div>

@@ -42,18 +42,18 @@ export function PricingCard({
   return (
     <div
       className={cn(
-        "group flex h-full flex-col border border-t-2 transition-colors duration-200",
+        "group flex h-full flex-col rounded-card border border-t-2 shadow-card transition-[border-color,background-color,box-shadow,transform] duration-200 ease-out-soft hover:-translate-y-0.5 hover:shadow-card-hover",
         accentRule[accent],
         featured
-          ? "border-forest-deep bg-forest-deep text-paper hover:bg-forest-deep/95"
-          : "border-ink/10 bg-paper hover:border-ink/25 hover:bg-sand/30",
+          ? "border-forest-deep bg-forest-deep text-paper"
+          : "border-ink/10 bg-paper hover:border-ink/25",
         className,
       )}
     >
       {image ? (
         <div
           className={cn(
-            "relative aspect-[16/9] overflow-hidden border-b",
+            "relative aspect-[16/9] overflow-hidden rounded-t-card border-b",
             featured ? "border-paper/15" : "border-ink/10",
           )}
         >
@@ -65,7 +65,7 @@ export function PricingCard({
             className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
           />
           {featured ? (
-            <span className="absolute left-4 top-4 bg-coral px-2.5 py-1 text-[0.5625rem] font-semibold uppercase tracking-[0.18em] text-ink">
+            <span className="absolute left-4 top-4 rounded-control bg-coral px-2.5 py-1 text-label font-semibold uppercase tracking-[0.1em] text-ink">
               Popular
             </span>
           ) : null}
@@ -76,19 +76,19 @@ export function PricingCard({
         <div className="flex items-baseline justify-between gap-3">
           <p
             className={cn(
-              "text-[0.625rem] font-semibold uppercase tracking-[0.18em]",
-              featured ? "text-paper/50" : "text-muted",
+              "text-label font-semibold uppercase tracking-[0.12em]",
+              featured ? "text-paper/80" : "text-foreground-muted",
             )}
           >
             {label}
           </p>
           {!featured && index ? (
-            <span className="text-[0.5625rem] font-medium tracking-[0.18em] text-muted/50">
+              <span className="text-label font-medium tracking-[0.12em] text-foreground-muted/75">
               {index}
             </span>
           ) : null}
           {featured && !image ? (
-            <span className={cn("text-[0.5625rem] font-semibold uppercase tracking-[0.18em]", accentText[accent])}>
+            <span className={cn("text-label font-semibold uppercase tracking-[0.1em]", accentText[accent])}>
               Popular
             </span>
           ) : null}
@@ -96,7 +96,7 @@ export function PricingCard({
 
         <p
           className={cn(
-            "mt-4 font-display text-[1.7rem] font-semibold leading-tight tracking-[-0.02em] sm:text-3xl",
+            "mt-4 font-display text-h3 font-semibold",
             featured ? "text-paper" : "text-forest",
           )}
         >
@@ -105,8 +105,8 @@ export function PricingCard({
         {note ? (
           <p
             className={cn(
-              "mt-3 text-sm leading-relaxed",
-              featured ? "text-paper/55" : "text-muted",
+              "mt-3 text-body-sm",
+              featured ? "text-paper/80" : "text-foreground-muted",
             )}
           >
             {note}
@@ -117,8 +117,8 @@ export function PricingCard({
           <Link
             href={href}
             className={cn(
-              "mt-auto inline-flex items-center gap-1.5 pt-6 text-[0.625rem] font-semibold uppercase tracking-[0.16em] transition-colors",
-              featured ? "text-paper/65 hover:text-paper" : "text-forest/65 hover:text-coral-ink",
+              "mt-auto inline-flex items-center gap-1.5 pt-6 text-label font-semibold uppercase tracking-[0.12em] transition-colors duration-200",
+              featured ? "text-paper/90 hover:text-paper" : "text-forest hover:text-coral-ink",
             )}
           >
             View service

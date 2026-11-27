@@ -58,13 +58,13 @@ export function PageHero({
           <Eyebrow tone="dark">{eyebrow}</Eyebrow>
           <h1
             className={cn(
-              "mt-5 font-display text-[clamp(2.5rem,5.6vw,4.9rem)] font-semibold leading-[1.02] tracking-[-0.02em] text-paper",
+              "mt-5 font-display text-h1 font-semibold text-paper",
               titleClassName,
             )}
           >
             <TextReveal text={title} delay={0.08} />
           </h1>
-          <div className="mt-6 max-w-2xl text-base leading-relaxed text-paper/70 sm:text-lg">
+          <div className="mt-6 max-w-2xl text-lead text-paper/85">
             {description}
           </div>
           {children ? <div className="mt-8">{children}</div> : null}

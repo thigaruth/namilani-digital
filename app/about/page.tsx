@@ -78,7 +78,7 @@ export default function AboutPage() {
           {["Build", "Grow", "Connect"].map((word) => (
             <span
               key={word}
-              className="border border-paper/25 px-3.5 py-1.5 text-[0.625rem] font-semibold uppercase tracking-[0.18em] text-paper/70"
+              className="rounded-control border border-paper/30 px-3.5 py-1.5 text-label font-semibold uppercase tracking-[0.12em] text-paper/85"
             >
               {word}
             </span>
@@ -86,12 +86,12 @@ export default function AboutPage() {
         </div>
       </PageHero>
 
-      <section className="bg-paper py-20 md:py-28">
+      <section className="bg-paper section-pad">
         <Container>
           <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
             <AnimatedSection>
               <Eyebrow>Our story</Eyebrow>
-              <h2 className="mt-5 font-display text-[clamp(2rem,4vw,3.2rem)] font-semibold leading-[1.06] tracking-[-0.015em] text-forest">
+              <h2 className="mt-5 font-display text-h2 font-semibold text-forest">
                 A digital partner for businesses with <span className="italic text-coral-ink">ambition</span>.
               </h2>
               <div className="mt-8 border-l-2 border-coral pl-5">
@@ -103,7 +103,7 @@ export default function AboutPage() {
             </AnimatedSection>
 
             <AnimatedSection delay={0.08}>
-              <div className="space-y-4 text-base leading-relaxed text-muted sm:text-[1.0625rem]">
+              <div className="space-y-4 text-lead text-foreground-muted sm:text-[1.0625rem]">
                 <p>
                   Namilani Digital was built around this idea: businesses deserve digital solutions
                   that do more than simply look professional. They should help communicate value,
@@ -128,21 +128,21 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section className="bg-paper-deep/50 py-20 md:py-28">
+      <section className="bg-paper-deep/50 section-pad">
         <Container>
           <div className="grid gap-4 md:grid-cols-2">
             <AnimatedSection>
-              <div className="h-full border-t-2 border-coral bg-coral p-7 text-ink sm:p-9">
-                <span className="inline-flex size-11 items-center justify-center border border-ink/20">
+              <div className="h-full rounded-card border border-t-2 border-coral bg-coral p-7 text-ink shadow-card sm:p-9">
+                <span className="inline-flex size-11 items-center justify-center rounded-control border border-ink/25">
                   <Target className="size-5" aria-hidden="true" />
                 </span>
-                <p className="mt-8 text-[0.625rem] font-semibold uppercase tracking-[0.2em] text-ink/55">
+                <p className="mt-8 text-label font-semibold uppercase tracking-[0.12em] text-ink/80">
                   Our mission
                 </p>
-                <h2 className="mt-3 font-display text-2xl font-semibold leading-tight tracking-[-0.01em] sm:text-3xl">
+                <h2 className="mt-3 font-display text-h3 font-semibold">
                   Making digital opportunities more accessible.
                 </h2>
-                <p className="mt-4 max-w-md text-sm leading-relaxed text-ink/70">
+                <p className="mt-4 max-w-md text-body-sm leading-relaxed text-ink/85">
                   Our mission is to empower businesses with practical, creative, and effective
                   digital solutions that strengthen their online presence, improve their visibility,
                   and support sustainable growth.
@@ -151,17 +151,17 @@ export default function AboutPage() {
             </AnimatedSection>
 
             <AnimatedSection delay={0.08}>
-              <div className="h-full border-t-2 border-teal bg-forest-deep p-7 text-paper sm:p-9">
-                <span className="inline-flex size-11 items-center justify-center border border-paper/20 text-teal">
+              <div className="h-full rounded-card border border-t-2 border-teal bg-forest-deep p-7 text-paper shadow-card sm:p-9">
+                <span className="inline-flex size-11 items-center justify-center rounded-control border border-paper/25 text-teal">
                   <Rocket className="size-5" aria-hidden="true" />
                 </span>
-                <p className="mt-8 text-[0.625rem] font-semibold uppercase tracking-[0.2em] text-paper/40">
+                <p className="mt-8 text-label font-semibold uppercase tracking-[0.12em] text-paper/80">
                   Our vision
                 </p>
-                <h2 className="mt-3 font-display text-2xl font-semibold leading-tight tracking-[-0.01em] sm:text-3xl">
+                <h2 className="mt-3 font-display text-h3 font-semibold">
                   A future where every business can compete digitally.
                 </h2>
-                <p className="mt-4 max-w-md text-sm leading-relaxed text-paper/60">
+                <p className="mt-4 max-w-md text-body-sm leading-relaxed text-paper/80">
                   Our vision is to become a trusted digital partner for businesses seeking to build
                   credible brands, meaningful online experiences, and stronger connections with
                   their customers.
@@ -172,7 +172,7 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section className="bg-paper py-20 md:py-28">
+      <section className="bg-paper section-pad">
         <Container>
           <AnimatedSection>
             <SectionHeading
@@ -191,14 +191,14 @@ export default function AboutPage() {
                   <div className={`border-t-2 pt-5 ${styles.border}`}>
                     <div className="flex items-center justify-between">
                       <Icon className={`size-4 ${styles.text}`} strokeWidth={1.8} aria-hidden="true" />
-                      <span className="font-display text-sm text-muted/70">
+                      <span className="font-display text-label text-foreground-muted/85">
                         {String(index + 1).padStart(2, "0")}
                       </span>
                     </div>
-                    <h3 className="mt-4 font-display text-lg font-semibold tracking-[-0.01em] text-forest">
+                    <h3 className="mt-4 font-display text-h3 font-semibold text-forest">
                       {value.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">{value.description}</p>
+                    <p className="mt-2 text-body-sm leading-relaxed text-foreground-muted">{value.description}</p>
                   </div>
                 </AnimatedSection>
               );
@@ -207,23 +207,23 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section className="relative overflow-hidden bg-paper-deep/50 py-20 md:py-28">
+      <section className="relative overflow-hidden bg-paper-deep/50 section-pad">
         <Container>
           <div className="grid items-start gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
             <AnimatedSection>
               <Eyebrow>Our approach</Eyebrow>
-              <h2 className="mt-5 font-display text-[clamp(2rem,4vw,3.2rem)] font-semibold leading-[1.06] tracking-[-0.015em] text-forest">
+              <h2 className="mt-5 font-display text-h2 font-semibold text-forest">
                 We start with your business, not just the brief.
               </h2>
-              <p className="mt-6 max-w-xl text-base leading-relaxed text-muted">
+              <p className="mt-6 max-w-xl text-lead text-foreground-muted">
                 Before recommending a website, marketing campaign, or design package, we want to
                 understand what you&apos;re trying to achieve.
               </p>
-              <p className="mt-4 max-w-xl text-base leading-relaxed text-muted">
+              <p className="mt-4 max-w-xl text-lead text-foreground-muted">
                 We consider your audience, existing digital presence, competition, budget, and
                 priorities before developing a practical way forward.
               </p>
-              <p className="mt-4 max-w-xl text-base leading-relaxed text-muted">
+              <p className="mt-4 max-w-xl text-lead text-foreground-muted">
                 This allows us to focus on solutions that are relevant to your business rather than
                 recommending services simply because they&apos;re available.
               </p>
@@ -235,16 +235,16 @@ export default function AboutPage() {
             </AnimatedSection>
 
             <AnimatedSection delay={0.08}>
-              <div className="border border-ink/12 bg-paper p-7 sm:p-9">
-                <span className="inline-flex size-12 items-center justify-center bg-teal/10 text-teal-ink">
+              <div className="rounded-card border border-ink/12 bg-paper p-7 shadow-card sm:p-9">
+                <span className="inline-flex size-12 items-center justify-center rounded-control bg-teal/10 text-teal-ink">
                   <Eye className="size-5" aria-hidden="true" />
                 </span>
-                <h3 className="mt-6 font-display text-xl font-semibold tracking-[-0.01em] text-forest">
-                  Before we recommend anything, we consider:
-                </h3>
-                <ul className="mt-5 space-y-0">
-                  {approachPoints.map((point) => (
-                    <li key={point} className="flex items-start gap-3 border-b border-ink/10 py-3 text-sm leading-relaxed text-muted last:border-b-0">
+                  <h3 className="mt-6 font-display text-h3 font-semibold text-forest">
+                    Before we recommend anything, we consider:
+                  </h3>
+                  <ul className="mt-5 space-y-0">
+                    {approachPoints.map((point) => (
+                      <li key={point} className="flex items-start gap-3 border-b border-ink/10 py-3 text-body-sm leading-relaxed text-foreground-muted last:border-b-0">
                       <span className="mt-2 size-1.5 shrink-0 bg-teal" aria-hidden="true" />
                       {point}
                     </li>

@@ -7,7 +7,7 @@ import { services } from "@/lib/services";
 
 export function ServicesOverview() {
   return (
-    <section className="relative overflow-hidden bg-paper-deep/50 py-20 md:py-28">
+    <section className="section-pad relative overflow-hidden bg-paper-deep/50">
       <Container className="relative">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <AnimatedSection className="flex-1">

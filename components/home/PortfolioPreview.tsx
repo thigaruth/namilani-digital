@@ -8,7 +8,7 @@ import { featuredProjects } from "@/lib/projects";
 
 export function PortfolioPreview() {
   return (
-    <section className="relative overflow-hidden bg-forest-deep py-20 text-paper md:py-28">
+    <section className="section-pad relative overflow-hidden bg-forest-deep text-paper">
       <div className="pointer-events-none absolute inset-0 bg-grain opacity-[0.06]" aria-hidden="true" />
       <div
         className="pointer-events-none absolute inset-y-0 left-[18%] hidden w-px bg-paper/10 lg:block"
@@ -39,7 +39,7 @@ export function PortfolioPreview() {
           ))}
         </StaggerGroup>
 
-        <p className="mt-8 max-w-xl text-xs leading-relaxed text-paper/40">
+        <p className="mt-8 max-w-xl text-label leading-relaxed text-paper/75">
           Project previews are supplied mockups. Verified case-study details will be added as they
           become available.
         </p>

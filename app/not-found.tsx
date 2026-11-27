@@ -30,10 +30,10 @@ export default function NotFound() {
             <p className="mt-6 font-display text-[clamp(5rem,16vw,11rem)] font-semibold leading-[0.8] tracking-[-0.04em] text-paper/10">
               404
             </p>
-            <h1 className="-mt-2 font-display text-[clamp(2.3rem,5.5vw,4.3rem)] font-semibold leading-[1.02] tracking-[-0.02em]">
+            <h1 className="-mt-2 font-display text-h1 font-semibold">
               This page took a <span className="italic text-coral">different path.</span>
             </h1>
-            <p className="mt-5 max-w-lg text-base leading-relaxed text-paper/55">
+            <p className="mt-5 max-w-lg text-lead text-paper/75">
               The page you were looking for may have moved, changed, or never existed. Let&apos;s get
               you back to somewhere useful.
             </p>
@@ -48,8 +48,8 @@ export default function NotFound() {
             </div>
           </div>
 
-          <div className="border border-paper/15 p-4 sm:p-6">
-            <p className="px-2 text-[0.5625rem] font-semibold uppercase tracking-[0.2em] text-paper/40">
+          <div className="rounded-panel border border-paper/15 bg-paper/5 p-5 shadow-soft sm:p-6">
+            <p className="px-2 text-label font-semibold uppercase text-paper/75">
               Popular destinations
             </p>
             <ul className="mt-3">
@@ -63,7 +63,7 @@ export default function NotFound() {
                       <span className="block text-sm font-semibold text-paper/80 group-hover:text-paper">
                         {link.label}
                       </span>
-                      <span className="block text-xs text-paper/35">{link.description}</span>
+                      <span className="block text-sm text-paper/75">{link.description}</span>
                     </span>
                     <ArrowUpRight className="size-4 text-paper/25 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-teal" aria-hidden="true" />
                   </Link>

@@ -42,7 +42,7 @@ export default function ServicesPage() {
         </Button>
       </PageHero>
 
-      <section className="bg-paper py-20 md:py-28">
+      <section className="section-pad bg-paper">
         <Container>
           <AnimatedSection>
             <SectionHeading
@@ -60,7 +60,7 @@ export default function ServicesPage() {
         </Container>
       </section>
 
-      <section className="relative overflow-hidden bg-forest-deep py-20 text-paper md:py-28">
+      <section className="section-pad relative overflow-hidden bg-forest-deep text-paper">
         <div className="pointer-events-none absolute inset-0 bg-grain opacity-[0.06]" aria-hidden="true" />
         <Container className="relative">
           <AnimatedSection>
@@ -79,20 +79,20 @@ export default function ServicesPage() {
                 <AnimatedSection key={pack.title} delay={index * 0.06}>
                   <div className={`border-t-2 pt-6 ${styles.border}`}>
                     <div className="flex items-center justify-between">
-                      <span className={`font-display text-sm font-semibold ${styles.text}`}>
+                      <span className={`font-display text-label font-semibold ${styles.text}`}>
                         {String(index + 1).padStart(2, "0")}
                       </span>
-                      <span className={`size-2 ${styles.dot}`} aria-hidden="true" />
+                      <span className={`size-2 rounded-pill ${styles.dot}`} aria-hidden="true" />
                     </div>
-                    <h3 className="mt-4 font-display text-2xl font-semibold tracking-[-0.01em]">
+                    <h3 className="mt-4 font-display text-h3 font-semibold">
                       {pack.title}
                     </h3>
-                    <p className="mt-3 max-w-lg text-sm leading-relaxed text-paper/55">
+                    <p className="mt-3 max-w-lg text-body-sm leading-relaxed text-paper/80">
                       {pack.description}
                     </p>
                     <Link
                       href="/contact"
-                      className="mt-6 inline-flex items-center gap-2 text-[0.625rem] font-semibold uppercase tracking-[0.16em] text-paper/70 transition-colors hover:text-paper"
+                      className="mt-6 inline-flex items-center gap-2 text-label font-semibold uppercase tracking-[0.12em] text-paper/85 transition-colors duration-200 hover:text-paper"
                     >
                       Request a custom quote
                       <ArrowUpRight className="size-3.5" aria-hidden="true" />

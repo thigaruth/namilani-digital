@@ -56,7 +56,7 @@ const pricing = [
 
 export function PricingOverview() {
   return (
-    <section className="relative overflow-hidden bg-paper-deep/50 py-20 md:py-28">
+    <section className="section-pad relative overflow-hidden bg-paper-deep/50">
       <Container className="relative">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <AnimatedSection className="flex-1">
@@ -90,27 +90,27 @@ export function PricingOverview() {
           ))}
 
           <AnimatedSection>
-            <div className="flex h-full flex-col justify-between border border-coral bg-coral p-6 text-ink sm:p-7">
+            <div className="flex h-full flex-col justify-between rounded-card border border-coral bg-coral p-6 text-ink shadow-card transition-[box-shadow,transform] duration-200 ease-out-soft hover:-translate-y-0.5 hover:shadow-card-hover sm:p-7">
               <div>
                 <div className="flex items-start justify-between gap-4">
-                  <p className="text-[0.625rem] font-semibold uppercase tracking-[0.18em] text-ink/55">
+                  <p className="text-label font-semibold uppercase tracking-[0.12em] text-ink/75">
                     Custom project
                   </p>
-                  <span className="inline-flex size-9 shrink-0 items-center justify-center border border-ink/25">
+                  <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-control border border-ink/25">
                     <ArrowUpRight className="size-4" aria-hidden="true" />
                   </span>
                 </div>
-                <p className="mt-6 font-display text-[2rem] font-semibold leading-[0.95] tracking-[-0.02em]">
+                <p className="mt-6 font-display text-h3 font-semibold">
                   Need a mix?
                 </p>
-                <p className="mt-3 text-sm leading-relaxed text-ink/70">
+                <p className="mt-3 text-body-sm text-ink/80">
                   Combine services or scope something specific around your goals, timeline, and
                   budget.
                 </p>
               </div>
               <Link
                 href="/contact"
-                className="mt-8 inline-flex items-center gap-1.5 text-[0.625rem] font-semibold uppercase tracking-[0.16em] text-ink/75 transition-colors hover:text-ink"
+                className="mt-8 inline-flex items-center gap-1.5 text-label font-semibold uppercase tracking-[0.12em] text-ink transition-colors duration-200"
               >
                 Request a custom quote
                 <ArrowUpRight className="size-3.5" aria-hidden="true" />
@@ -119,7 +119,7 @@ export function PricingOverview() {
           </AnimatedSection>
         </div>
 
-        <div className="mt-8 flex items-start gap-3 border-l-2 border-teal/50 bg-paper/60 p-4 text-xs leading-relaxed text-muted">
+        <div className="mt-8 flex items-start gap-3 rounded-control border-l-2 border-teal/60 bg-paper/70 p-4 text-body-sm text-foreground-muted">
           <Info className="mt-0.5 size-4 shrink-0 text-teal-ink" aria-hidden="true" />
           <p>
             Final pricing depends on the agreed scope. Quotations confirm the deliverables,

@@ -12,12 +12,12 @@ export function Eyebrow({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-3 text-[0.6875rem] font-semibold uppercase tracking-[0.24em]",
-        tone === "dark" ? "text-paper/60" : "text-muted",
+        "inline-flex items-center gap-3 text-label font-semibold uppercase tracking-[0.16em]",
+        tone === "dark" ? "text-paper/75" : "text-foreground-muted",
         className,
       )}
     >
-      <span className="h-px w-7 bg-coral" aria-hidden="true" />
+      <span className="h-px w-8 bg-coral" aria-hidden="true" />
       {children}
     </span>
   );

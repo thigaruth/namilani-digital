@@ -21,14 +21,14 @@ export default function GlobalError({
       <div className="pointer-events-none absolute inset-0 bg-grain opacity-[0.06]" aria-hidden="true" />
 
       <Container className="relative">
-        <div className="mx-auto max-w-xl border border-paper/15 p-8 text-center sm:p-10">
-          <span className="mx-auto inline-flex size-14 items-center justify-center border border-coral/30 bg-coral/10 text-coral">
+        <div className="mx-auto max-w-xl rounded-panel border border-paper/15 bg-paper/5 p-8 text-center shadow-soft sm:p-10">
+          <span className="mx-auto inline-flex size-14 items-center justify-center rounded-control border border-coral/50 bg-coral/10 text-coral">
             <AlertCircle className="size-7" aria-hidden="true" />
           </span>
-          <h1 className="mt-6 font-display text-3xl font-semibold tracking-[-0.02em] text-paper">
+          <h1 className="mt-6 font-display text-h3 font-semibold text-paper">
             Something went wrong.
           </h1>
-          <p className="mt-3 text-sm leading-relaxed text-paper/55">
+          <p className="mt-3 text-lead text-paper/75">
             We hit an unexpected error while loading this page. You can try again or return to a
             familiar place.
           </p>

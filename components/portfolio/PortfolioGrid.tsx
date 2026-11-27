@@ -28,14 +28,14 @@ export function PortfolioGrid() {
               onClick={() => setActive(category)}
               aria-pressed={selected}
               className={cn(
-                "shrink-0 border px-4 py-2 text-[0.625rem] font-semibold uppercase tracking-[0.14em] transition-colors",
+                "shrink-0 rounded-control border px-4 py-2 text-label font-semibold uppercase transition-colors",
                 selected
                   ? "border-forest bg-forest text-paper"
-                  : "border-ink/15 text-forest/60 hover:border-forest/40 hover:text-forest",
+                  : "border-ink/15 text-forest hover:border-forest/40 hover:text-forest",
               )}
             >
               {category}
-              <span className={cn("ml-2 text-[0.5625rem]", selected ? "text-paper/50" : "text-muted/50")}>
+              <span className={cn("ml-2 text-label", selected ? "text-paper/75" : "text-foreground-muted")}>
                 {category === "All"
                   ? projects.length
                   : projects.filter((project) => project.category === category).length}
@@ -44,6 +44,11 @@ export function PortfolioGrid() {
           );
         })}
       </div>
+
+      <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+        Showing {filtered.length} {filtered.length === 1 ? "project" : "projects"}
+        {active === "All" ? " in all categories" : ` in ${active}`}.
+      </p>
 
       <div className="mt-8 grid gap-x-5 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence initial={false}>
@@ -62,12 +67,12 @@ export function PortfolioGrid() {
       </div>
 
       {filtered.length === 0 ? (
-        <p className="mt-10 text-center text-sm text-muted">
+        <p className="mt-10 text-center text-body-sm text-foreground-muted">
           No projects in this category yet. Please check back soon.
         </p>
       ) : null}
 
-      <p className="mt-8 max-w-2xl text-xs leading-relaxed text-muted">
+      <p className="mt-8 max-w-2xl text-body-sm text-foreground-muted">
         Project previews are supplied mockups. Verified screenshots, case-study details, and live
         links will be added as they are approved.
       </p>

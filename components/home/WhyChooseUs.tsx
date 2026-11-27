@@ -38,15 +38,15 @@ const reasons = [
 
 export function WhyChooseUs() {
   return (
-    <section className="bg-paper py-20 md:py-28">
+    <section className="section-pad bg-paper">
       <Container>
         <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <AnimatedSection className="lg:sticky lg:top-28 lg:self-start">
             <Eyebrow>Why Namilani</Eyebrow>
-            <h2 className="mt-5 font-display text-[clamp(2rem,4vw,3.2rem)] font-semibold leading-[1.06] tracking-[-0.015em] text-forest">
+            <h2 className="mt-5 font-display text-h2 font-semibold text-forest">
               Digital solutions with your goals at the <span className="italic text-teal-ink">centre</span>.
             </h2>
-            <p className="mt-6 max-w-md text-base leading-relaxed text-muted">
+            <p className="mt-6 max-w-md text-lead text-foreground-muted">
               We combine practical thinking, creative execution, and a clear understanding of your
               business to recommend work that is relevant to where you are now.
             </p>
@@ -67,17 +67,17 @@ export function WhyChooseUs() {
                     key={reason.title}
                     className="grid gap-3 border-b border-ink/12 py-6 sm:grid-cols-[2.5rem_1fr] sm:gap-5"
                   >
-                    <span className="font-display text-sm text-muted/70">
+                    <span className="font-display text-label text-foreground-muted/85">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <div>
                       <div className="flex items-center gap-2.5">
                         <Icon className={`size-4 ${styles.text}`} strokeWidth={1.8} aria-hidden="true" />
-                        <h3 className="font-display text-xl font-semibold tracking-[-0.01em] text-forest sm:text-[1.35rem]">
+                        <h3 className="font-display text-h3 font-semibold text-forest">
                           {reason.title}
                         </h3>
                       </div>
-                      <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted sm:text-[0.9375rem]">
+                      <p className="mt-2 max-w-xl text-body-sm leading-relaxed text-foreground-muted">
                         {reason.description}
                       </p>
                     </div>

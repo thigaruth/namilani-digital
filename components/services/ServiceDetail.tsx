@@ -45,7 +45,7 @@ export function ServiceDetail({ service }: { service: Service }) {
       >
         <div className="flex flex-wrap items-center gap-3">
           <span
-            className={`inline-flex items-center gap-2 border border-paper/25 px-4 py-2 text-[0.625rem] font-semibold uppercase tracking-[0.16em] text-paper`}
+            className={`inline-flex items-center gap-2 rounded-control border border-paper/30 px-4 py-2 text-label font-semibold uppercase tracking-[0.12em] text-paper`}
           >
             <Sparkles className="size-3.5 text-coral" aria-hidden="true" />
             {service.startingPrice}
@@ -56,15 +56,15 @@ export function ServiceDetail({ service }: { service: Service }) {
         </div>
       </PageHero>
 
-      <section className="bg-paper py-20 md:py-28">
+      <section className="bg-paper section-pad">
         <Container>
           <div className="grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20">
             <AnimatedSection>
               <Eyebrow>The opportunity</Eyebrow>
-              <h2 className="mt-5 font-display text-[clamp(2rem,4vw,3.1rem)] font-semibold leading-[1.07] tracking-[-0.015em] text-forest">
+              <h2 className="mt-5 font-display text-h2 font-semibold text-forest">
                 {service.whyHeading}
               </h2>
-              <div className="mt-6 space-y-4 text-base leading-relaxed text-muted">
+              <div className="mt-6 space-y-4 text-lead text-foreground-muted">
                 {service.whyBody.map((paragraph) => (
                   <p key={paragraph.slice(0, 40)}>{paragraph}</p>
                 ))}
@@ -77,20 +77,20 @@ export function ServiceDetail({ service }: { service: Service }) {
             </AnimatedSection>
 
             <AnimatedSection delay={0.08}>
-              <div className={`relative h-full border-t-2 bg-paper-deep/40 p-7 sm:p-9 ${styles.border}`}>
-                <span className={`inline-flex size-12 items-center justify-center ${styles.soft} ${styles.text}`}>
+              <div className={`relative h-full rounded-card border border-t-2 bg-paper-deep/40 p-7 shadow-card sm:p-9 ${styles.border}`}>
+                <span className={`inline-flex size-12 items-center justify-center rounded-control ${styles.soft} ${styles.text}`}>
                   <ServiceIcon name={service.icon} className="size-5" />
                 </span>
-                <p className="mt-7 text-[0.5625rem] font-semibold uppercase tracking-[0.2em] text-muted">
+                <p className="mt-7 text-label font-semibold uppercase tracking-[0.12em] text-foreground-muted">
                   At a glance
                 </p>
-                <h3 className="mt-2 font-display text-2xl font-semibold tracking-[-0.01em] text-forest">
+                <h3 className="mt-2 font-display text-h3 font-semibold text-forest">
                   {service.name}
                 </h3>
                 <ul className="mt-5 space-y-2.5">
                   {service.offerings.slice(0, 5).map((item) => (
-                    <li key={item} className="flex items-start gap-2.5 text-sm text-muted">
-                      <span className={`mt-0.5 inline-flex size-4 shrink-0 items-center justify-center ${styles.soft} ${styles.text}`}>
+                    <li key={item} className="flex items-start gap-2.5 text-body-sm text-foreground-muted">
+                      <span className={`mt-0.5 inline-flex size-4 shrink-0 items-center justify-center rounded-control ${styles.soft} ${styles.text}`}>
                         <Check className="size-2.5" strokeWidth={3} aria-hidden="true" />
                       </span>
                       {item}
@@ -99,16 +99,16 @@ export function ServiceDetail({ service }: { service: Service }) {
                 </ul>
                 <div className="mt-7 flex items-center justify-between border-t border-ink/12 pt-5">
                   <div>
-                    <p className="text-[0.5625rem] font-semibold uppercase tracking-[0.18em] text-muted">
+                    <p className="text-label font-semibold uppercase tracking-[0.12em] text-foreground-muted">
                       Starting point
                     </p>
-                    <p className="mt-1 font-display text-xl font-semibold tracking-[-0.01em] text-forest">
+                    <p className="mt-1 font-display text-h3 font-semibold text-forest">
                       {service.startingPrice}
                     </p>
                   </div>
                   <Link
                     href="/contact"
-                    className={`inline-flex size-11 items-center justify-center ${styles.solid} transition-colors hover:opacity-90`}
+                    className={`inline-flex size-11 items-center justify-center rounded-control ${styles.solid} transition-colors duration-200 hover:opacity-90`}
                     aria-label={`Request a quote for ${service.name}`}
                   >
                     <ArrowUpRight className="size-4" aria-hidden="true" />
@@ -120,7 +120,7 @@ export function ServiceDetail({ service }: { service: Service }) {
         </Container>
       </section>
 
-      <section className="bg-paper-deep/50 py-20 md:py-28">
+      <section className="bg-paper-deep/50 section-pad">
         <Container>
           <AnimatedSection>
             <SectionHeading
@@ -133,11 +133,11 @@ export function ServiceDetail({ service }: { service: Service }) {
           <StaggerGroup className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {service.offerings.map((item) => (
               <StaggerItem key={item}>
-                <div className="flex h-full items-start gap-3 border border-ink/10 bg-paper p-5 transition-colors hover:border-ink/25">
-                  <span className={`mt-0.5 inline-flex size-5 shrink-0 items-center justify-center ${styles.soft} ${styles.text}`}>
+                <div className="flex h-full items-start gap-3 rounded-card border border-ink/10 bg-paper p-5 shadow-card transition-[border-color,box-shadow] duration-200 hover:border-ink/25 hover:shadow-card-hover">
+                  <span className={`mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-control ${styles.soft} ${styles.text}`}>
                     <Check className="size-3" strokeWidth={2.5} aria-hidden="true" />
                   </span>
-                  <p className="text-sm font-medium leading-relaxed text-forest">{item}</p>
+                  <p className="text-body-sm font-medium leading-relaxed text-forest">{item}</p>
                 </div>
               </StaggerItem>
             ))}
@@ -146,14 +146,14 @@ export function ServiceDetail({ service }: { service: Service }) {
           {service.included ? (
             <div className="mt-14">
               <AnimatedSection>
-                <h3 className="font-display text-2xl font-semibold tracking-[-0.01em] text-forest sm:text-3xl">
+                <h3 className="font-display text-h2 font-semibold text-forest">
                   {service.includedHeading}
                 </h3>
               </AnimatedSection>
               <StaggerGroup className="mt-6 grid gap-x-8 gap-y-0 sm:grid-cols-2">
                 {service.included.map((item) => (
                   <StaggerItem key={item}>
-                    <div className="flex items-start gap-3 border-b border-ink/12 py-3 text-sm text-muted">
+                    <div className="flex items-start gap-3 border-b border-ink/12 py-3 text-body-sm text-foreground-muted">
                       <Check className="mt-0.5 size-4 shrink-0 text-coral-ink" strokeWidth={2.5} aria-hidden="true" />
                       {item}
                     </div>
@@ -165,14 +165,14 @@ export function ServiceDetail({ service }: { service: Service }) {
 
           {service.platforms ? (
             <AnimatedSection className="mt-14">
-              <h3 className="font-display text-xl font-semibold tracking-[-0.01em] text-forest">
+              <h3 className="font-display text-h3 font-semibold text-forest">
                 Platforms we work with
               </h3>
               <div className="mt-4 flex flex-wrap gap-2">
                 {service.platforms.map((platform) => (
                   <span
                     key={platform}
-                    className="border border-ink/15 bg-paper px-4 py-2 text-xs font-medium text-forest/70"
+                    className="rounded-control border border-ink/20 bg-paper px-4 py-2 text-label font-medium text-forest/80"
                   >
                     {platform}
                   </span>
@@ -184,7 +184,7 @@ export function ServiceDetail({ service }: { service: Service }) {
       </section>
 
       {service.approach ? (
-        <section className="bg-paper py-20 md:py-28">
+        <section className="bg-paper section-pad">
           <Container>
             <AnimatedSection>
               <SectionHeading
@@ -200,13 +200,13 @@ export function ServiceDetail({ service }: { service: Service }) {
                 return (
                   <StaggerItem key={item.title}>
                     <div className={`border-t-2 pt-4 ${itemStyles.border}`}>
-                      <span className={`font-display text-sm font-semibold ${itemStyles.text}`}>
+                      <span className={`font-display text-label font-semibold ${itemStyles.text}`}>
                         {String(index + 1).padStart(2, "0")}
                       </span>
-                      <h3 className="mt-3 font-display text-base font-semibold tracking-[-0.01em] text-forest">
+                      <h3 className="mt-3 font-display text-lg font-semibold text-forest">
                         {item.title}
                       </h3>
-                      <p className="mt-2 text-xs leading-relaxed text-muted">{item.description}</p>
+                      <p className="mt-2 text-body-sm text-foreground-muted">{item.description}</p>
                     </div>
                   </StaggerItem>
                 );
@@ -216,7 +216,7 @@ export function ServiceDetail({ service }: { service: Service }) {
         </section>
       ) : null}
 
-      <section className="bg-paper-deep/50 py-20 md:py-28">
+      <section className="bg-paper-deep/50 section-pad">
         <Container>
           <AnimatedSection>
             <SectionHeading
@@ -230,13 +230,13 @@ export function ServiceDetail({ service }: { service: Service }) {
             {service.process.map((step, index) => (
               <StaggerItem key={step.title}>
                 <div className={`border-t-2 pt-4 ${styles.border}`}>
-                  <span className={`font-display text-sm font-semibold ${styles.text}`}>
+                  <span className={`font-display text-label font-semibold ${styles.text}`}>
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="mt-3 font-display text-base font-semibold leading-snug tracking-[-0.01em] text-forest">
+                  <h3 className="mt-3 font-display text-lg font-semibold leading-snug text-forest">
                     {step.title}
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-muted">{step.description}</p>
+                  <p className="mt-2 text-body-sm text-foreground-muted">{step.description}</p>
                 </div>
               </StaggerItem>
             ))}
@@ -244,7 +244,7 @@ export function ServiceDetail({ service }: { service: Service }) {
         </Container>
       </section>
 
-      <section className="bg-paper py-20 md:py-28">
+      <section className="bg-paper section-pad">
         <Container>
           <AnimatedSection>
             <SectionHeading
@@ -268,9 +268,9 @@ export function ServiceDetail({ service }: { service: Service }) {
           </div>
 
           {service.notes.length > 0 ? (
-            <div className="mt-6 space-y-2 border-l-2 border-orange/60 bg-paper-deep/40 p-4">
+            <div className="mt-6 space-y-2 rounded-control border-l-2 border-orange/60 bg-paper-deep/50 p-4">
               {service.notes.map((note) => (
-                <p key={note} className="flex items-start gap-2.5 text-xs leading-relaxed text-forest/70">
+                <p key={note} className="flex items-start gap-2.5 text-body-sm text-forest/85">
                   <Info className="mt-0.5 size-3.5 shrink-0 text-orange-ink" aria-hidden="true" />
                   {note}
                 </p>
@@ -280,13 +280,13 @@ export function ServiceDetail({ service }: { service: Service }) {
         </Container>
       </section>
 
-      <section className="bg-paper-deep/50 py-16 md:py-20">
+      <section className="section-pad-tight bg-paper-deep/50">
         <Container>
           <AnimatedSection>
             <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <Eyebrow>Keep exploring</Eyebrow>
-                <h2 className="mt-4 font-display text-2xl font-semibold tracking-[-0.01em] text-forest sm:text-3xl">
+                <h2 className="mt-4 font-display text-h2 font-semibold text-forest">
                   Other ways we can help.
                 </h2>
               </div>
@@ -303,20 +303,20 @@ export function ServiceDetail({ service }: { service: Service }) {
                 <Link
                   key={item.slug}
                   href={`/services/${item.slug}`}
-                  className="group border border-ink/10 bg-paper p-6 transition-colors hover:border-ink/25"
+                  className="group rounded-card border border-ink/10 bg-paper p-6 shadow-card transition-[border-color,box-shadow] duration-200 hover:border-ink/25 hover:shadow-card-hover"
                 >
-                  <span className={`inline-flex size-10 items-center justify-center ${itemStyles.soft} ${itemStyles.text}`}>
+                  <span className={`inline-flex size-10 items-center justify-center rounded-control ${itemStyles.soft} ${itemStyles.text}`}>
                     <ServiceIcon name={item.icon} className="size-5" />
                   </span>
-                  <h3 className="mt-4 font-display text-lg font-semibold tracking-[-0.01em] text-forest">
+                  <h3 className="mt-4 font-display text-h3 font-semibold text-forest">
                     {item.name}
                   </h3>
-                  <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-muted">
+                  <p className="mt-2 line-clamp-2 text-body-sm text-foreground-muted">
                     {item.cardDescription}
                   </p>
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-[0.625rem] font-semibold uppercase tracking-[0.14em] text-forest">
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-label font-semibold uppercase tracking-[0.12em] text-forest">
                     Learn more
-                    <ArrowUpRight className="size-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+                    <ArrowUpRight className="size-3.5 transition-transform duration-200 ease-out-soft group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
                   </span>
                 </Link>
               );

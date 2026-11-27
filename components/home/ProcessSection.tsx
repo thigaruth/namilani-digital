@@ -32,7 +32,7 @@ const steps = [
 
 export function ProcessSection() {
   return (
-    <section className="relative overflow-hidden bg-paper py-20 md:py-28">
+    <section className="section-pad relative overflow-hidden bg-paper">
       <Container className="relative">
         <AnimatedSection>
           <SectionHeading
@@ -49,17 +49,17 @@ export function ProcessSection() {
               <AnimatedSection key={step.title} delay={index * 0.05}>
                 <div className={`border-t-2 pt-5 ${styles.border}`}>
                   <div className="flex items-center justify-between">
-                    <span className={`font-display text-sm font-semibold ${styles.text}`}>
+                    <span className={`font-display text-label font-semibold ${styles.text}`}>
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <span className="text-[0.5625rem] font-semibold uppercase tracking-[0.18em] text-muted/60">
+                    <span className="text-label font-semibold uppercase tracking-[0.12em] text-foreground-muted/80">
                       Step
                     </span>
                   </div>
-                  <h3 className="mt-4 font-display text-xl font-semibold tracking-[-0.01em] text-forest">
+                  <h3 className="mt-4 font-display text-h3 font-semibold text-forest">
                     {step.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{step.description}</p>
+                  <p className="mt-2 text-body-sm leading-relaxed text-foreground-muted">{step.description}</p>
                 </div>
               </AnimatedSection>
             );

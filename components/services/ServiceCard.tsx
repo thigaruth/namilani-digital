@@ -12,7 +12,6 @@ export function ServiceCard({
   service: Service;
   index: number;
   className?: string;
-  featured?: boolean;
 }) {
   const styles = accentStyles[service.accent];
 
@@ -20,32 +19,32 @@ export function ServiceCard({
     <Link
       href={`/services/${service.slug}`}
       className={cn(
-        "group grid items-start gap-4 border-b border-ink/12 py-7 transition-colors hover:bg-paper-deep/40 sm:grid-cols-[2.5rem_1fr_auto] lg:grid-cols-[3rem_1fr_17rem_auto] lg:items-center",
+        "group grid items-start gap-4 rounded-control border-b border-ink/12 py-7 transition-colors duration-200 hover:bg-paper-deep/60 sm:grid-cols-[2.5rem_1fr_auto] lg:grid-cols-[3rem_1fr_17rem_auto] lg:items-center",
         className,
       )}
     >
-      <span className="font-display text-sm text-muted/70">
+      <span className="font-display text-label text-foreground-muted/85">
         {String(index + 1).padStart(2, "0")}
       </span>
 
       <div>
-        <p className={cn("text-[0.625rem] font-semibold uppercase tracking-[0.18em]", styles.text)}>
+        <p className={cn("text-label font-semibold uppercase tracking-[0.12em]", styles.text)}>
           {service.name}
         </p>
-        <h3 className="mt-1.5 font-display text-[1.55rem] font-semibold leading-tight tracking-[-0.015em] text-forest transition-colors group-hover:text-coral-ink sm:text-[1.75rem]">
+        <h3 className="mt-1.5 font-display text-h3 font-semibold text-forest transition-colors duration-200 group-hover:text-coral-ink">
           {service.cardTitle}
         </h3>
-        <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted lg:hidden">
+        <p className="mt-2 max-w-xl text-body-sm leading-relaxed text-foreground-muted lg:hidden">
           {service.cardDescription}
         </p>
       </div>
 
-      <p className="hidden max-w-xs text-sm leading-relaxed text-muted lg:block">
+      <p className="hidden max-w-xs text-body-sm leading-relaxed text-foreground-muted lg:block">
         {service.cardDescription}
       </p>
 
       <span
-        className="inline-flex size-11 items-center justify-center border border-ink/15 text-forest transition-colors group-hover:border-forest group-hover:bg-forest group-hover:text-paper"
+        className="inline-flex size-11 items-center justify-center rounded-control border border-ink/20 text-forest transition-colors duration-200 group-hover:border-forest group-hover:bg-forest group-hover:text-paper"
         aria-hidden="true"
       >
         <ArrowUpRight className="size-4" />

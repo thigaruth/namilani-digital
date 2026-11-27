@@ -53,16 +53,16 @@ export default function ContactPage() {
         </div>
       </PageHero>
 
-      <section className="bg-paper py-20 md:py-28">
+      <section className="section-pad bg-paper">
         <Container>
           <div className="grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16">
             <div>
               <AnimatedSection>
                 <Eyebrow>Contact details</Eyebrow>
-                <h2 className="mt-4 font-display text-[clamp(2rem,3.5vw,3rem)] font-semibold tracking-[-0.015em] text-forest">
+                <h2 className="mt-4 font-display text-h2 font-semibold text-forest">
                   Reach us directly.
                 </h2>
-                <p className="mt-4 text-sm leading-relaxed text-muted">
+                <p className="mt-4 text-body-sm leading-relaxed text-foreground-muted">
                   Share a few details about your business and what you&apos;re planning. We&apos;ll
                   review your enquiry and respond using the contact details you provide.
                 </p>
@@ -71,13 +71,13 @@ export default function ContactPage() {
                   <SiteContact />
                 </div>
 
-                <div className="mt-8 border border-ink/12 bg-paper-deep/40 p-5 sm:p-6">
-                  <p className="text-[0.5625rem] font-semibold uppercase tracking-[0.18em] text-muted">
+                <div className="mt-8 rounded-card border border-ink/12 bg-paper-deep/50 p-5 sm:p-6">
+                  <p className="text-label font-semibold uppercase tracking-[0.12em] text-foreground-muted">
                     Helpful details to include
                   </p>
                   <ul className="mt-4 space-y-2.5">
                     {helpfulDetails.map((detail) => (
-                      <li key={detail} className="flex items-start gap-2.5 text-xs leading-relaxed text-muted">
+                      <li key={detail} className="flex items-start gap-2.5 text-body-sm text-foreground-muted">
                         <span className="mt-[0.4rem] size-1.5 shrink-0 bg-coral" aria-hidden="true" />
                         {detail}
                       </li>
@@ -88,25 +88,25 @@ export default function ContactPage() {
                 <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                   <a
                     href={telHref}
-                    className="group flex flex-1 items-center justify-between border border-ink/12 bg-paper p-4 transition-colors hover:border-ink/25"
+                    className="group flex min-h-14 flex-1 items-center justify-between rounded-card border border-ink/12 bg-paper p-4 shadow-card transition-[border-color,box-shadow] duration-200 hover:border-ink/25 hover:shadow-card-hover"
                   >
                     <span className="flex items-center gap-3">
                       <Phone className="size-4 text-teal-ink" aria-hidden="true" />
                       <span className="text-sm font-semibold text-forest">{site.phoneDisplay}</span>
                     </span>
-                    <ArrowUpRight className="size-4 text-forest/30 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+                     <ArrowUpRight className="size-4 text-forest/50 transition-transform duration-200 ease-out-soft group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
                   </a>
                   <a
                     href={whatsappMessageHref()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex flex-1 items-center justify-between border border-ink/12 bg-paper p-4 transition-colors hover:border-ink/25"
+                    className="group flex min-h-14 flex-1 items-center justify-between rounded-card border border-ink/12 bg-paper p-4 shadow-card transition-[border-color,box-shadow] duration-200 hover:border-ink/25 hover:shadow-card-hover"
                   >
                     <span className="flex items-center gap-3">
                       <MessageCircle className="size-4 text-teal-ink" aria-hidden="true" />
                       <span className="text-sm font-semibold text-forest">WhatsApp</span>
                     </span>
-                    <ArrowUpRight className="size-4 text-forest/30 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+                     <ArrowUpRight className="size-4 text-forest/50 transition-transform duration-200 ease-out-soft group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
                   </a>
                 </div>
               </AnimatedSection>
